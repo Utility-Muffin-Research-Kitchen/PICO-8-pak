@@ -3,7 +3,9 @@
 #define _DEFAULT_SOURCE 1
 #define _DARWIN_C_SOURCE
 #define _XOPEN_SOURCE 700
+#ifndef _POSIX_C_SOURCE /* newer glibc headers set it, if included first */
 #define _POSIX_C_SOURCE 200809L
+#endif
 #include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
