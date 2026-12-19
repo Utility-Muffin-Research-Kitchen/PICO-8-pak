@@ -6,12 +6,17 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import threading
 
 root = Path(__file__).resolve().parent.parent
 for file in ('launch.sh', 'launch-cart.sh', 'bin/pico8-launch'):
     subprocess.run(['sh', '-n', str(root / 'pak' / file)], check=True)
+pak_manifest = json.loads((root / 'pak/pak.json').read_text())
+pakrat_packages = json.loads((root / 'pakrat.json').read_text())['leaf']['packages']
+assert [p['platform'] for p in pakrat_packages] == ['mlp1', 'mlp1-xylem', 'rgdsplus-xylem']
+assert {p['version'] for p in pakrat_packages} == {pak_manifest['pak_version']}
 with tempfile.TemporaryDirectory(prefix='pico8-check-') as temporary:
     work = Path(temporary)
     pak = work / 'PICO8.pak'
@@ -89,4 +94,18 @@ with tempfile.TemporaryDirectory(prefix='pico8-check-') as temporary:
         server.shutdown()
         server.server_close()
         thread.join()
+
+    # Exercise xylem staging and package audits offline with stub executables.
+    xylem_bins = work / 'xylem-bins'
+    xylem_bins.mkdir()
+    for name in ('wget', 'pico8-message', 'pico8-import'):
+        stub = xylem_bins / name
+        stub.write_text('#!/bin/sh\nexit 0\n')
+        stub.chmod(0o755)
+    for platform in ('mlp1-xylem', 'rgdsplus-xylem'):
+        staged = work / platform / 'PICO8.pak'
+        subprocess.run([sys.executable, str(root / 'scripts/stage-xylem.py'),
+                        platform, str(xylem_bins), str(staged)], check=True)
+        subprocess.run([sys.executable, str(root / 'scripts/check-package.py'),
+                        str(staged)], check=True)
 print('PASS: old-launcher refusal, missing/wrong runtime, read-only preflight, GET/POST, failure keeps cache')
