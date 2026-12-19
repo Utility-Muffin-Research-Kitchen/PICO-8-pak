@@ -33,6 +33,7 @@ with tempfile.TemporaryDirectory(prefix='pico8-import-check-') as temporary:
     fault.write_text('''#define _DEFAULT_SOURCE 1
 #define _DARWIN_C_SOURCE
 #define _XOPEN_SOURCE 700
+#define _POSIX_C_SOURCE 200809L
 #include <unistd.h>
 #include <stdio.h>
 #include <stdlib.h>
