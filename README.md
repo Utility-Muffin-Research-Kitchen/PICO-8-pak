@@ -25,10 +25,11 @@ saved core choice. Native crashes or exits do not trigger a second emulator.
 
 Your native configuration, progress, and Splore cache live in primary
 `.userdata/mlp1/pico8/` (`.userdata/rgdsplus/pico8/` on the RG DS Plus), shared
-by both entry points and both cards. Captures use primary `Recordings/PICO8/`. Native saves are separate from FAKE-08;
-there is no migration or shared savestate format. Splore's local browser opens
-primary `Roms/PICO8/`; direct Leaf launches can use either card. Explicit cart
-file writes stay with the selected ROM source. No card libraries are merged.
+by both entry points and both cards. Captures use primary `Recordings/PICO8/`.
+Native saves are separate from FAKE-08; there is no migration or shared
+savestate format. Splore's local browser opens primary `Roms/PICO8/`; direct
+Leaf launches can use either card. Explicit cart file writes stay with the
+selected ROM source. No card libraries are merged.
 
 Press **MENU** to show the return-to-Leaf prompt, then press **MENU** again
 within four seconds to quit normally. Wait for the prompt to disappear to
