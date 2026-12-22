@@ -24,14 +24,14 @@ matches = [entry for entry in packages if entry['platform'] == platform]
 assert len(matches) == 1, f'Expected one pakrat.json package for {platform}, found {len(matches)}'
 store = matches[0]
 assert manifest['pak_version'] == store['version']
+assert manifest['min_leaf_version'] == store['min_leaf_version']
 launcher = (pak / 'bin/pico8-launch').read_text()
 if platform == 'mlp1':
-    assert manifest['min_leaf_version'] == store['min_leaf_version']
     assert 'WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-0}"' in launcher
     assert 'XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/var/run}"' in launcher
 else:
     assert platform in ('mlp1-xylem', 'rgdsplus-xylem'), platform
-    assert manifest.get('min_leaf_version') == store.get('min_leaf_version')
+    assert manifest['min_leaf_version'] == '1.0.0'
     assert 'WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-1}"' in launcher
     assert 'XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/xylem/xdg}"' in launcher
     assert 'SDL_AUDIODRIVER="${SDL_AUDIODRIVER:-alsa}"' in launcher

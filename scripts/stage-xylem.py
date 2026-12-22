@@ -27,7 +27,8 @@ for name in ('wget', 'pico8-message', 'pico8-import'):
 
 manifest = json.loads((root / 'pak/pak.json').read_text())
 manifest['platform'] = platform
-manifest.pop('min_leaf_version', None)
+# Pak Rat refuses a content package without a floor, and with it the catalog.
+manifest['min_leaf_version'] = '1.0.0'
 (out_dir / 'pak.json').write_text(json.dumps(manifest, indent=2) + '\n')
 
 stock_block = (

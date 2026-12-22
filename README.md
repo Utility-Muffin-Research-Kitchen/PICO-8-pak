@@ -14,8 +14,10 @@ your device. Pak Rat picks the matching package. The wrapper also checks the
 daemon's `native-pico8-v1` capability and its per-launch protected-input flag.
 
 Copy `pico8_64` and `pico8.dat` from the same **Raspberry Pi** download into
-`BIOS/PICO8/` on your primary card. Install the integration as
-`Apps/<platform>/PICO8.pak` (`mlp1`, `mlp1-xylem`, or `rgdsplus-xylem`). Open **Apps > PICO-8 for Leaf** for Splore, or choose
+`BIOS/PICO8/` on your primary card. If you install the integration by hand
+instead of through Pak Rat, put it in `Apps/mlp1/PICO8.pak` on a Miniloong
+Pocket 1 (stock firmware or xylem) or `Apps/rgdsplus/PICO8.pak` on an RG DS
+Plus. Open **Apps > PICO-8 for Leaf** for Splore, or choose
 **PICO-8 (native)** through the existing **Core** picker for local carts.
 FAKE-08 stays the default. If the native runtime is unavailable before a local
 launch, the supporting launcher uses its normal FAKE-08 path and retains your

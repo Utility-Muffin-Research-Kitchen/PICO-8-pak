@@ -4,7 +4,7 @@
   "id": "org.umrk.pico8",
   "name": "PICO-8 for Leaf",
   "summary": "Browse Splore and play your PICO-8 carts natively.",
-  "description": "Adds Splore in Apps and native PICO-8 in the Core picker on MLP1. You purchase PICO-8 separately and copy the Raspberry Pi runtime to your primary card. FAKE-08 stays your default until you choose native PICO-8.",
+  "description": "Adds Splore in Apps and native PICO-8 in the Core picker. You purchase PICO-8 separately and copy the Raspberry Pi runtime to your primary card. FAKE-08 stays your default until you choose native PICO-8.",
   "author": "Utility Muffin Research Kitchen",
   "repo_url": "https://github.com/Utility-Muffin-Research-Kitchen/PICO-8-pak",
   "categories": ["emulation", "content"],
@@ -20,6 +20,7 @@
   }, {
     "platform": "mlp1-xylem",
     "version": "0.2.0",
+    "min_leaf_version": "1.0.0",
     "artifact_name": "PICO8.mlp1-xylem.pak.zip",
     "install_name": "PICO8.pak",
     "runtime_manifest_path": "pak.json",
@@ -28,6 +29,7 @@
   }, {
     "platform": "rgdsplus-xylem",
     "version": "0.2.0",
+    "min_leaf_version": "1.0.0",
     "artifact_name": "PICO8.rgdsplus-xylem.pak.zip",
     "install_name": "PICO8.pak",
     "runtime_manifest_path": "pak.json",
