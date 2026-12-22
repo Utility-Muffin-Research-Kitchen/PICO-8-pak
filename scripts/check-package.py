@@ -34,7 +34,7 @@ else:
     assert manifest.get('min_leaf_version') == store.get('min_leaf_version')
     assert 'WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-1}"' in launcher
     assert 'XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/xylem/xdg}"' in launcher
-    assert 'SDL_AUDIODRIVER="${SDL_AUDIODRIVER:-pulseaudio}"' in launcher
+    assert 'SDL_AUDIODRIVER="${SDL_AUDIODRIVER:-alsa}"' in launcher
 core = manifest['provides']['cores'][0]
 assert core['id'] == 'pico8_native' and core['path'] == 'launch-cart.sh'
 assert 'requires_direct_drm' not in core

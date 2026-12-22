@@ -39,7 +39,7 @@ xylem_block = (
     'export SDL_VIDEODRIVER="${SDL_VIDEODRIVER:-wayland}"\n'
     'export WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-1}"\n'
     'export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/xylem/xdg}"\n'
-    'export SDL_AUDIODRIVER="${SDL_AUDIODRIVER:-pulseaudio}"\n'
+    'export SDL_AUDIODRIVER="${SDL_AUDIODRIVER:-alsa}"\n'
 )
 launcher = (root / 'pak/bin/pico8-launch').read_text()
 assert stock_block in launcher, 'expected Wayland fallback block in pak/bin/pico8-launch'
