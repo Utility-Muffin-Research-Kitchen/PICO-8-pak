@@ -1,30 +1,35 @@
 # PICO-8 for Leaf
 
-You can browse Splore and play local PICO-8 carts natively on MLP1 with this
-optional Leaf integration. You purchase [PICO-8 by Joseph White / Lexaloffle](https://www.lexaloffle.com/pico-8.php)
+You can browse Splore and play local PICO-8 carts natively on MLP1 (stock
+firmware or Leaf on xylem) and RG DS Plus (Leaf on xylem) with this optional
+Leaf integration. You purchase [PICO-8 by Joseph White / Lexaloffle](https://www.lexaloffle.com/pico-8.php)
 separately. The paid runtime and vendor artwork are not included.
 
 The included Apps icon is a ChatGPT-generated illustration. Its original is
 archived in `umrk-assets`; see `art/LICENSE-ASSETS.md` in the package for provenance.
 
-This integration requires Leaf 0.12.0 or newer on MLP1. Pak Rat gates
-installation on that version. The wrapper also checks the daemon's
-`native-pico8-v1` capability and its per-launch protected-input flag.
+On stock MLP1 firmware, this integration requires Leaf 0.12.0 or newer (`mlp1`).
+On Leaf 1.0 for xylem, install the `mlp1-xylem` or `rgdsplus-xylem` package for
+your device. Pak Rat picks the matching package. The wrapper also checks the
+daemon's `native-pico8-v1` capability and its per-launch protected-input flag.
 
 Copy `pico8_64` and `pico8.dat` from the same **Raspberry Pi** download into
-`BIOS/PICO8/` on your primary card. Install the integration as
-`Apps/mlp1/PICO8.pak`. Open **Apps > PICO-8 for Leaf** for Splore, or choose
+`BIOS/PICO8/` on your primary card. If you install the integration by hand
+instead of through Pak Rat, put it in `Apps/mlp1/PICO8.pak` on a Miniloong
+Pocket 1 (stock firmware or xylem) or `Apps/rgdsplus/PICO8.pak` on an RG DS
+Plus. Open **Apps > PICO-8 for Leaf** for Splore, or choose
 **PICO-8 (native)** through the existing **Core** picker for local carts.
 FAKE-08 stays the default. If the native runtime is unavailable before a local
 launch, the supporting launcher uses its normal FAKE-08 path and retains your
 saved core choice. Native crashes or exits do not trigger a second emulator.
 
 Your native configuration, progress, and Splore cache live in primary
-`.userdata/mlp1/pico8/`, shared by both entry points and both cards. Captures
-use primary `Recordings/PICO8/`. Native saves are separate from FAKE-08;
-there is no migration or shared savestate format. Splore's local browser opens
-primary `Roms/PICO8/`; direct Leaf launches can use either card. Explicit cart
-file writes stay with the selected ROM source. No card libraries are merged.
+`.userdata/mlp1/pico8/` (`.userdata/rgdsplus/pico8/` on the RG DS Plus), shared
+by both entry points and both cards. Captures use primary `Recordings/PICO8/`.
+Native saves are separate from FAKE-08; there is no migration or shared
+savestate format. Splore's local browser opens primary `Roms/PICO8/`; direct
+Leaf launches can use either card. Explicit cart file writes stay with the
+selected ROM source. No card libraries are merged.
 
 Press **MENU** to show the return-to-Leaf prompt, then press **MENU** again
 within four seconds to quit normally. Wait for the prompt to disappear to
@@ -67,9 +72,13 @@ of PICO-8 are not needed to build the integration:
 
 ```sh
 make check
-make package-mlp1
-# With an existing local toolchain image:
+make package-platform PLATFORM=mlp1
+make package-platform PLATFORM=mlp1-xylem
+make package-platform PLATFORM=rgdsplus-xylem
+make dist-pakrat
+# With existing local toolchain images:
 make package-mlp1 TOOLCHAIN_IMAGE=ghcr.io/utility-muffin-research-kitchen/mlp1-toolchain:local
+make package-platform PLATFORM=mlp1-xylem XYLEM_IMAGE=ghcr.io/utility-muffin-research-kitchen/xylem-toolchain:local
 ```
 
 The package uses the firmware's SDL2, SDL2_ttf, libcurl, libpng, OpenSSL, zlib,
