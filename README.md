@@ -24,8 +24,8 @@ launch, the supporting launcher uses its normal FAKE-08 path and retains your
 saved core choice. Native crashes or exits do not trigger a second emulator.
 
 Your native configuration, progress, and Splore cache live in primary
-`.userdata/mlp1/pico8/`, shared by both entry points and both cards. Captures
-use primary `Recordings/PICO8/`. Native saves are separate from FAKE-08;
+`.userdata/mlp1/pico8/` (`.userdata/rgdsplus/pico8/` on the RG DS Plus), shared
+by both entry points and both cards. Captures use primary `Recordings/PICO8/`. Native saves are separate from FAKE-08;
 there is no migration or shared savestate format. Splore's local browser opens
 primary `Roms/PICO8/`; direct Leaf launches can use either card. Explicit cart
 file writes stay with the selected ROM source. No card libraries are merged.
