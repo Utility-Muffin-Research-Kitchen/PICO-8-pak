@@ -48,14 +48,13 @@ check:
 	python3 scripts/check-import.py
 
 # Validate metadata parity and the package allowlist before distribution.
-dist-pakrat: package-mlp1 package-mlp1-xylem package-rgdsplus-xylem
-	mkdir -p build/dist dist
-	rm -f build/dist/PICO8.mlp1.pak.zip dist/PICO8.mlp1.pak.zip dist/PICO8.mlp1-xylem.pak.zip dist/PICO8.rgdsplus-xylem.pak.zip
-	cd build/package && zip -qr -X ../dist/PICO8.mlp1.pak.zip PICO8.pak
-	cp build/dist/PICO8.mlp1.pak.zip dist/PICO8.mlp1.pak.zip
+# The stock mlp1 package is no longer released.
+dist-pakrat: package-mlp1-xylem package-rgdsplus-xylem
+	mkdir -p dist
+	rm -f dist/PICO8.mlp1-xylem.pak.zip dist/PICO8.rgdsplus-xylem.pak.zip
 	cd build/mlp1-xylem/package && zip -qr -X ../../../dist/PICO8.mlp1-xylem.pak.zip PICO8.pak
 	cd build/rgdsplus-xylem/package && zip -qr -X ../../../dist/PICO8.rgdsplus-xylem.pak.zip PICO8.pak
-	shasum -a 256 dist/PICO8.mlp1.pak.zip dist/PICO8.mlp1-xylem.pak.zip dist/PICO8.rgdsplus-xylem.pak.zip
+	shasum -a 256 dist/PICO8.mlp1-xylem.pak.zip dist/PICO8.rgdsplus-xylem.pak.zip
 
 clean:
 	rm -rf build dist

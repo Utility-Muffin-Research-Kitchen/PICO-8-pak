@@ -1,22 +1,23 @@
 # PICO-8 for Leaf
 
-You can browse Splore and play local PICO-8 carts natively on MLP1 (stock
-firmware or Leaf on xylem) and RG DS Plus (Leaf on xylem) with this optional
-Leaf integration. You purchase [PICO-8 by Joseph White / Lexaloffle](https://www.lexaloffle.com/pico-8.php)
+You can browse Splore and play local PICO-8 carts natively on the Miniloong
+Pocket 1 and the RG DS Plus with this optional integration for Leaf 1.0. You purchase [PICO-8 by Joseph White / Lexaloffle](https://www.lexaloffle.com/pico-8.php)
 separately. The paid runtime and vendor artwork are not included.
 
 The included Apps icon is a ChatGPT-generated illustration. Its original is
 archived in `umrk-assets`; see `art/LICENSE-ASSETS.md` in the package for provenance.
 
-On stock MLP1 firmware, this integration requires Leaf 0.12.0 or newer (`mlp1`).
-On Leaf 1.0 for xylem, install the `mlp1-xylem` or `rgdsplus-xylem` package for
-your device. Pak Rat picks the matching package. The wrapper also checks the
+Install the `mlp1-xylem` package on a Miniloong Pocket 1 or `rgdsplus-xylem` on
+an RG DS Plus. Pak Rat picks the matching package. Leaf 0.14 gets no more
+updates; the last version for it is
+[0.2.0](https://github.com/Utility-Muffin-Research-Kitchen/PICO-8-pak/releases/tag/v0.2.0).
+The wrapper also checks the
 daemon's `native-pico8-v1` capability and its per-launch protected-input flag.
 
 Copy `pico8_64` and `pico8.dat` from the same **Raspberry Pi** download into
 `BIOS/PICO8/` on your primary card. If you install the integration by hand
 instead of through Pak Rat, put it in `Apps/mlp1/PICO8.pak` on a Miniloong
-Pocket 1 (stock firmware or xylem) or `Apps/rgdsplus/PICO8.pak` on an RG DS
+Pocket 1 or `Apps/rgdsplus/PICO8.pak` on an RG DS
 Plus. Open **Apps > PICO-8 for Leaf** for Splore, or choose
 **PICO-8 (native)** through the existing **Core** picker for local carts.
 FAKE-08 stays the default. If the native runtime is unavailable before a local
@@ -89,7 +90,8 @@ adapter handles PICO-8's GET and POST-file invocations, using the system CA
 bundle with TLS verification. No replacement shared libraries are bundled.
 The adapter limits request bodies to 1 MiB and requests to 30 seconds.
 
-`make dist-pakrat` refuses the development minimum. Before distribution, set
+`make dist-pakrat` zips the two packages of a release; the stock `mlp1` package
+is no longer released. It refuses the development minimum. Before distribution, set
 both metadata mirrors to the qualified supporting Leaf version, validate
 CONTENT-1 against `leaf-contracts`, and complete
 the device acceptance checks. Packaging uses an explicit file allowlist and

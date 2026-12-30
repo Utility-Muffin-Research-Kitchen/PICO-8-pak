@@ -21,10 +21,13 @@ assert manifest['content_art'] == {'schema': 2, 'systems': [
 packages = json.loads((root / 'pakrat.json').read_text())['leaf']['packages']
 platform = manifest['platform']
 matches = [entry for entry in packages if entry['platform'] == platform]
-assert len(matches) == 1, f'Expected one pakrat.json package for {platform}, found {len(matches)}'
-store = matches[0]
-assert manifest['pak_version'] == store['version']
-assert manifest['min_leaf_version'] == store['min_leaf_version']
+if platform == 'mlp1':
+    assert not matches, 'The stock mlp1 package is no longer released'
+else:
+    assert len(matches) == 1, f'Expected one pakrat.json package for {platform}, found {len(matches)}'
+    store = matches[0]
+    assert manifest['pak_version'] == store['version']
+    assert manifest['min_leaf_version'] == store['min_leaf_version']
 launcher = (pak / 'bin/pico8-launch').read_text()
 if platform == 'mlp1':
     assert 'WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-0}"' in launcher
