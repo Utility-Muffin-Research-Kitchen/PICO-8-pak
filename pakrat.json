@@ -10,7 +10,7 @@
   "categories": ["emulation", "content"],
   "leaf": {"packages": [{
     "platform": "mlp1",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "min_leaf_version": "0.12.0",
     "artifact_name": "PICO8.mlp1.pak.zip",
     "install_name": "PICO8.pak",
@@ -19,7 +19,7 @@
     "build_command": ["make", "package-mlp1"]
   }, {
     "platform": "mlp1-xylem",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "min_leaf_version": "1.0.0",
     "artifact_name": "PICO8.mlp1-xylem.pak.zip",
     "install_name": "PICO8.pak",
@@ -28,7 +28,7 @@
     "build_command": ["make", "package-platform", "PLATFORM=mlp1-xylem"]
   }, {
     "platform": "rgdsplus-xylem",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "min_leaf_version": "1.0.0",
     "artifact_name": "PICO8.rgdsplus-xylem.pak.zip",
     "install_name": "PICO8.pak",
