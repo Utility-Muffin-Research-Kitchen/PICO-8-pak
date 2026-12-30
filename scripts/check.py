@@ -15,7 +15,7 @@ for file in ('launch.sh', 'launch-cart.sh', 'bin/pico8-launch'):
     subprocess.run(['sh', '-n', str(root / 'pak' / file)], check=True)
 pak_manifest = json.loads((root / 'pak/pak.json').read_text())
 pakrat_packages = json.loads((root / 'pakrat.json').read_text())['leaf']['packages']
-assert [p['platform'] for p in pakrat_packages] == ['mlp1', 'mlp1-xylem', 'rgdsplus-xylem']
+assert [p['platform'] for p in pakrat_packages] == ['mlp1-xylem', 'rgdsplus-xylem']
 assert {p['version'] for p in pakrat_packages} == {pak_manifest['pak_version']}
 with tempfile.TemporaryDirectory(prefix='pico8-check-') as temporary:
     work = Path(temporary)
